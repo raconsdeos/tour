@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Os de Balaguer: què veure al poble i entorn | Racons de Os</title>
+    <meta name="description" content="Descobreix què veure a Os de Balaguer: el castell, l'església de Sant Miquel, el Monestir de les Avellanes, l'embassament de Canelles i rutes segons el temps que tinguis.">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #2c4a3e;
+            --accent-color: #d2694e;
+            --accent-hover: #b85438;
+            --bg-light: #f8f6f2;
+            --text-color: #2b2b2b;
+            --white: #ffffff;
+            --font-main: 'Quicksand', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: var(--font-main);
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: var(--bg-light);
+        }
+
+        header {
+            background-color: var(--white);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+        .logo-link { text-decoration: none; display: flex; align-items: center; }
+        .logo-img { height: 42px; width: auto; object-fit: contain; display: block; }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            line-height: 1.2;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-links li {
+            display: flex;
+            align-items: center;
+            margin: 0;
+        }
+        .nav-links a {
+            display: inline-flex;
+            align-items: center;
+            line-height: 1.2;
+            padding: 0.4rem 0;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent-color); }
+
+        .btn-nav {
+            font-family: var(--font-main);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            line-height: 1.2;
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            padding: 0.5rem 1.1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        .btn-nav:hover { background-color: var(--accent-color); color: var(--white); }
+
+        .btn-primary {
+            font-family: var(--font-main);
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 0.8rem 1.6rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background-color 0.3s;
+            box-shadow: 0 4px 10px rgba(210, 105, 78, 0.3);
+        }
+        .btn-primary:hover { background-color: var(--accent-hover); }
+
+        .article-container {
+            max-width: 820px;
+            margin: 3rem auto;
+            padding: 0 1.5rem 4rem 1.5rem;
+        }
+        .article-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            padding: 2.5rem;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .back-link:hover { text-decoration: underline; }
+
+        .article-tag {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+        h1 {
+            font-size: 2.2rem;
+            line-height: 1.25;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Carrusel de portada */
+        .cover-carousel {
+            position: relative;
+            margin-bottom: 1.8rem;
+        }
+        .carousel-track {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            gap: 1rem;
+            border-radius: 8px;
+            scrollbar-width: none;
+        }
+        .carousel-track::-webkit-scrollbar {
+            display: none;
+        }
+        .carousel-slide {
+            flex: 0 0 100%;
+            scroll-snap-align: start;
+        }
+        .carousel-slide img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+        }
+        .carousel-hint {
+            text-align: right;
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-top: 0.4rem;
+            margin-bottom: 0;
+        }
+
+        .article-img {
+            width: auto;
+            max-width: 75%;
+            max-height: 280px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 1.2rem auto 1.8rem auto;
+            display: block;
+        }
+
+        /* Carrusel interior (abans i ara) amb proporció independent per cada foto */
+        .article-carousel {
+            width: 75%;
+            margin: 1.2rem auto 1.8rem auto;
+        }
+        .article-carousel .carousel-track {
+            align-items: center;
+        }
+        .article-carousel .carousel-slide {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .article-carousel .carousel-slide img {
+            width: auto;
+            max-width: 100%;
+            height: auto;
+            max-height: 340px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        h2 {
+            font-size: 1.55rem;
+            color: var(--primary-color);
+            margin-top: 2.2rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+        h3 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        p { margin-bottom: 1rem; font-weight: 500; }
+        ul { margin: 0.8rem 0 1.5rem 1.4rem; }
+        li { margin-bottom: 0.5rem; font-weight: 500; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0 2rem 0;
+            font-size: 0.95rem;
+        }
+        th, td {
+            border: 1px solid #e5e1d8;
+            padding: 0.75rem 1rem;
+            text-align: left;
+        }
+        th {
+            background-color: var(--bg-light);
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .cta-box {
+            margin-top: 2.5rem;
+            padding: 2rem;
+            background-color: var(--bg-light);
+            border-left: 5px solid var(--accent-color);
+            border-radius: 6px;
+        }
+        .cta-box h2 { margin-top: 0; font-size: 1.4rem; }
+
+        footer {
+            background-color: #25332c;
+            color: var(--white);
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            margin-top: 3rem;
+        }
+        footer p { font-size: 0.85rem; opacity: 0.85; margin-bottom: 0; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-container { padding: 0.8rem 1rem; }
+            .btn-nav { padding: 0.45rem 0.8rem; font-size: 0.85rem; }
+            .article-card { padding: 1.5rem; }
+            h1 { font-size: 1.75rem; }
+            .carousel-slide img { height: 200px; }
+            .article-img { max-width: 100%; max-height: 220px; }
+            .article-carousel { width: 100%; }
+            .article-carousel .carousel-slide img { max-height: 260px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="../index.html" class="logo-link">
+                <img src="../img/logo_text.png" alt="Racons de Os" class="logo-img">
+            </a>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="../index.html#visita">La Ruta</a></li>
+                    <li><a href="../index.html#info">Informació</a></li>
+                    <li><a href="../index.html#opinions">Opinions</a></li>
+                    <li><a href="index.html">Blog</a></li>
+                </ul>
+                <a href="mailto:raconsdeos@gmail.com?subject=Reserva%20Free%20Tour%20Racons%20de%20Os&body=Hola,%20m'agradaria%20reservar%20plaça%20per%20al%20Free%20Tour."
+                   class="btn-nav">✉️ Reservar Plaça</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="article-container">
+        <article class="article-card">
+            <a href="index.html" class="back-link">← Tornar al blog</a>
+            <span class="article-tag">Patrimoni, Història i Natura</span>
+            <h1>Os de Balaguer: què veure al poble i al seu entorn</h1>
+
+            <div class="cover-carousel">
+                <div class="carousel-track">
+                    <div class="carousel-slide">
+                        <img src="../img/os-portada-1.jpg" alt="Vista general d'Os de Balaguer amb el castell al cim">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="../img/os-portada-2.jpg" alt="Carrers del nucli antic i entorn natural d'Os de Balaguer">
+                    </div>
+                </div>
+                <p class="carousel-hint">Llisca per veure més fotos →</p>
+            </div>
+
+            <p>Si et preguntes què veure a Os de Balaguer, comença pel nucli antic: el castell, l'església de Sant Miquel, la font de Sant Pitot i la Font Vella expliquen la història del poble a cada pas. Pots descobrir-ne els exteriors amb el Free Tour de Racons de Os i completar la visita amb el Monestir de Santa Maria de Bellpuig de les Avellanes. Amb 3 o 4 hores tens temps per combinar el poble i el monestir; si disposes d'un dia sencer, pots afegir-hi una parada a l'embassament de Canelles.</p>
+
+            <p>Os de Balaguer és un poble petit de la Noguera on el patrimoni es reparteix entre els carrers i el paisatge que l'envolta. En aquesta guia trobaràs idees per triar les parades segons el temps de què disposis i preparar una ruta al teu ritme.</p>
+
+            <h2>Punts clau per planificar la visita</h2>
+            <ul>
+                <li><strong>Visita ràpida:</strong> dedica entre 3 i 4 hores al nucli antic i al Monestir de les Avellanes.</li>
+                <li><strong>Dia complet:</strong> combina el poble i el monestir amb una parada a l'embassament de Canelles.</li>
+                <li><strong>Un passeig amb història:</strong> el Free Tour de Racons de Os recorre els exteriors del castell, l'església de Sant Miquel, la Font de Sant Pitot i la Font Vella.</li>
+                <li><strong>Natura:</strong> descobreix els paisatges de l'Espai Natural dels Vessants de la Noguera Ribagorçana i l'entorn de Canelles.</li>
+                <li><strong>Com moure's:</strong> millor en cotxe, ja que els atractius estan repartits pel municipi i els voltants. El transport públic arriba fins a Balaguer; consulta les connexions locals abans de comptar-hi.</li>
+            </ul>
+
+            <h2>Què veure al nucli antic d'Os de Balaguer?</h2>
+            <p>El nucli antic convida a caminar sense pressa entre el castell, l'església de Sant Miquel i dues fonts que parlen de la vida quotidiana del poble. El Free Tour de Racons de Os és una manera de descobrir aquests racons i entendre què els fa especials.</p>
+
+            <h3>Església de Sant Miquel: una façana barroca al centre</h3>
+            <p>La façana barroca de l'església parroquial de Sant Miquel destaca entre les cases del nucli antic. Atura-t'hi i fixa't en els detalls: és una parada que dona caràcter al passeig i ajuda a situar-te al centre del poble.</p>
+            <div class="article-carousel">
+                <div class="carousel-track">
+                    <div class="carousel-slide">
+                        <img src="../img/esglesia-sant-miquel.jpg" alt="Façana barroca de l'església parroquial de Sant Miquel al nucli antic d'Os de Balaguer">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="../img/esglesia-sant-miquel-antiga.jpg" alt="Fotografia antiga de l'església de Sant Miquel a Os de Balaguer">
+                    </div>
+                </div>
+                <p class="carousel-hint">Llisca per veure com era abans →</p>
+            </div>
+
+            <h3>Font de Sant Pitot: Neptú en una plaça del poble</h3>
+            <p>La font de Sant Pitot és una font monumental del segle XVIII, decorada amb una figura de Neptú. La seva presència recorda la importància que tenia l'aigua per al poble i convida a imaginar com era la vida al voltant d'aquest punt de trobada.</p>
+            <div class="article-carousel">
+                <div class="carousel-track">
+                    <div class="carousel-slide">
+                        <img src="../img/font-sant-pitot.avif" alt="Detall de la font monumental de Sant Pitot amb la figura de Neptú a Os de Balaguer">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="../img/font-sant-pitot-antiga.jpg" alt="Vista antiga de la font de Sant Pitot a Os de Balaguer">
+                    </div>
+                </div>
+                <p class="carousel-hint">Llisca per veure com era abans →</p>
+            </div>
+
+            <h3>Font Vella: el safareig del dia a dia</h3>
+            <p>La Font Vella conserva l'antic safareig i punt d'abastament d'aigua. Després de la monumental font de Sant Pitot, ofereix un contrast: aquí l'aigua parla de les tasques i els costums quotidians.</p>
+            <img src="../img/font-vella.jpg" alt="Antic safareig i brollador de la Font Vella d'Os de Balaguer" class="article-img">
+
+            <h3>Com ordenar el passeig</h3>
+            <p>Pots recórrer el poble per lliure: comença per Sant Miquel, continua cap a Sant Pitot i la Font Vella i acaba pujant cap al castell. Comprova el recorregut en un mapa local, reserva entre una hora i una hora i mitja i porta calçat còmode per als carrers amb pendent.</p>
+            <p>Si prefereixes donar més context a les parades, tria el Free Tour de Racons de Os. El recorregut passa per l'exterior del castell, l'església de Sant Miquel, la font de Sant Pitot i la Font Vella: una alternativa per descobrir el poble mentre passeges.</p>
+
+            <h2>Què es pot veure del castell d'Os de Balaguer?</h2>
+            <p>El castell, conegut com a <em>Malignum Castrum</em>, és una de les imatges més representatives del poble. Acosta-t'hi durant el passeig i observa'n l'exterior: la seva posició i els elements conservats ajuden a imaginar el passat de la fortalesa.</p>
+
+            <h3>Una fortalesa aixecada en diverses èpoques</h3>
+            <p>El conjunt conserva restes d'origen andalusí, una torre cilíndrica del segle XIII, un fragment de muralla i un portal adovellat. Cada època hi va deixar empremta, un bon motiu per dedicar uns minuts a mirar-ho amb atenció.</p>
+            <div class="article-carousel">
+                <div class="carousel-track">
+                    <div class="carousel-slide">
+                        <img src="../img/castell-os-de-balaguer.jpg" alt="Restes del castell d'Os de Balaguer (Malignum Castrum) sobre el turó">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="../img/castell-os-de-balaguer-antic.jpg" alt="Fotografia antiga del castell d'Os de Balaguer">
+                    </div>
+                </div>
+                <p class="carousel-hint">Llisca per veure més fotos →</p>
+            </div>
+
+            <h2>Val la pena sortir del poble per veure el Monestir de les Avellanes?</h2>
+            <p>Sí. El Monestir de Santa Maria de Bellpuig de les Avellanes compta amb un conjunt històric envoltat de paisatge, una altra parada clau si vols conèixer més a fons el patrimoni de la zona.</p>
+
+            <h3>Monestir de Santa Maria de Bellpuig de les Avellanes</h3>
+            <p>Aquest antic monestir premonstratenc és un dels conjunts històrics més importants de l'entorn. Hi destaquen l'església gòtica del segle XIV, la sala capitular del segle XIII i el claustre romànic del segle XII. El monestir també conserva l'Arxiu Gavín i una biblioteca.</p>
+            <div class="article-carousel">
+                <div class="carousel-track">
+                    <div class="carousel-slide">
+                        <img src="../img/monestir-avellanes-1.avif" alt="Vista actual del Monestir de Santa Maria de Bellpuig de les Avellanes">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="../img/monestir-avellanes-2.avif" alt="Claustre i arquitectura del Monestir de les Avellanes">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="../img/monestir-avellanes-3.avif" alt="Entorn i exteriors actuals del Monestir de les Avellanes">
+                    </div>
+                </div>
+                <p class="carousel-hint">Llisca per veure més fotos →</p>
+            </div>
+
+            <h3>Horaris i serveis</h3>
+            <p>Consulta els horaris i les condicions d'accés abans d'anar-hi, especialment si vols visitar algun espai concret. El monestir també ofereix restaurant, allotjament i activitats culturals, tot i que aquests serveis no formen necessàriament part de la visita monumental.</p>
+
+            <h3>Altres racons amb encant</h3>
+            <p>Si disposes de més temps, pots descobrir el monestir de Santa Maria de Vallverd, antic cenobi cistercenc femení, del qual es conserva sobretot la zona de l'absis. L'ermita de Nostra Senyora d'Aguilar i el Santuari de Santa Maria de Cérvoles són altres parades en entorns naturals per a qui viatja sense presses.</p>
+            <img src="../img/altres-racons-os.jpg" alt="Racons patrimonials i naturals a l'entorn d'Os de Balaguer" class="article-img">
+
+            <h2>Quines excursions i espais hi ha prop d'Os de Balaguer?</h2>
+            <p>L'entorn d'Os de Balaguer convida a allargar la visita entre serres, aigua i paisatges oberts. Si busques natura, posa el focus en l'Espai Natural dels Vessants de la Noguera Ribagorçana i en l'entorn de l'embassament de Canelles.</p>
+
+            <h3>Vessants de la Noguera Ribagorçana: paisatge per descobrir</h3>
+            <p>L'espai natural dels Vessants de la Noguera Ribagorçana ofereix una alternativa per descobrir els paisatges de la zona. Abans de sortir, tria un itinerari adaptat al teu temps i experiència i comprova els accessos i l'estat dels camins, especialment després de pluges.</p>
+            <div class="article-carousel">
+                <div class="carousel-track">
+                    <div class="carousel-slide">
+                        <img src="../img/vessants-1.jpg" alt="Paisatge de l'Espai Natural dels Vessants de la Noguera Ribagorçana">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="../img/vessants-2.jpg" alt="Panoràmica natural dels Vessants de la Noguera Ribagorçana">
+                    </div>
+                </div>
+                <p class="carousel-hint">Llisca per veure més fotos →</p>
+            </div>
+
+            <h3>Rutes més properes al poble</h3>
+            <p>Si prefereixes caminar pels voltants, pots buscar itineraris per camins rurals cap a Montessor i Sant Salvador. La serra ofereix panoràmiques i desnivell, amb variants que poden ser exigents. Consulta la distància i la dificultat de la ruta abans de començar.</p>
+
+            <h3>Aigua i paisatges de més abast</h3>
+            <p>L'embassament de Canelles, al riu Noguera Ribagorçana, destaca pels paisatges i la gran presa. Més enllà, el pantà de Santa Anna, Sant Llorenç de Montgai i Camarasa ofereixen opcions de senderisme, activitats aquàtiques i observació d'aus. L'Aiguabarreig Segre-Noguera Pallaresa és un espai protegit on conflueixen tots dos rius.</p>
+            <img src="../img/panta_canelles.jpg" alt="Paisatge i presa de l'embassament de Canelles al riu Noguera Ribagorçana" class="article-img">
+
+            <h2>Com arribar a Os de Balaguer i quant de temps necessites?</h2>
+            <p>La manera més pràctica d'arribar-hi és en cotxe. Pots dedicar-hi des d'unes 3 hores fins a un cap de setmana, segons les parades que vulguis incloure. Os de Balaguer és a la Noguera, a la demarcació de Lleida.</p>
+
+            <h3>Com arribar-hi en cotxe i en transport públic</h3>
+            <p>Des de Barcelona es tarda aproximadament 1 h i 55 min. Des d'Osca, entre 1 h i 15 min i 1 h i 30 min, i des de Saragossa, prop de 2 hores. El transport públic arriba fins a Balaguer, en tren via Lleida o en autobús. Per al tram final i moure't pels voltants, consulta les connexions locals disponibles; el cotxe continua sent l'opció més pràctica.</p>
+
+            <h3>Temps orientatiu per parada</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Atractiu</th>
+                        <th>Temps orientatiu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Nucli antic, església de Sant Miquel i font de Sant Pitot</td>
+                        <td>30 a 45 min</td>
+                    </tr>
+                    <tr>
+                        <td>Castell</td>
+                        <td>10 a 25 min</td>
+                    </tr>
+                    <tr>
+                        <td>Monestir de les Avellanes</td>
+                        <td>1,5 a 2 h</td>
+                    </tr>
+                    <tr>
+                        <td>Embassament de Canelles</td>
+                        <td>2 a 4 h, segons facis mirador, visita guiada o navegació</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tres itineraris segons el temps disponible</h3>
+            <ul>
+                <li><strong>Visita ràpida (1 a 3 h):</strong> passeja pel nucli antic, contempla el castell per fora i visita el Monestir de les Avellanes.</li>
+                <li><strong>Visita completa (6 a 8 h):</strong> combina el poble i el monestir amb una parada a l'embassament de Canelles.</li>
+                <li><strong>Cap de setmana:</strong> afegeix una activitat a l'embassament o una excursió per l'Espai Natural dels Vessants de la Noguera Ribagorçana.</li>
+            </ul>
+            <p>Abans de tancar l'itinerari, comprova els horaris de les parades i compta també els desplaçaments. Per descobrir el poble, pots fer el recorregut per lliure o optar pel Free Tour de Racons de Os.</p>
+
+            <h3>Abans de sortir: què convé confirmar</h3>
+            <p>Consulta els horaris i les condicions d'accés del monestir i de les activitats que vulguis fer a l'entorn de l'embassament. Si tries el Free Tour de Racons de Os, comprova'n la disponibilitat abans de planificar el dia.</p>
+
+            <h3>Tria les parades amb calma</h3>
+            <p>Un castell, una església i dues fonts poden explicar-te molt d'un poble quan et prens el temps de mirar-los. Després, el monestir i els paisatges de l'entorn et permeten completar la jornada al teu ritme.</p>
+            <p>Pots passejar per Os de Balaguer pel teu compte, però si vols descobrir els seus racons amb més context, el Free Tour de Racons de Os és una alternativa. Passa per l'exterior del castell, l'església de Sant Miquel, la Font de Sant Pitot i la Font Vella, i converteix les parades en un recorregut per conèixer el poble.</p>
+
+            <h2>Preguntes freqüents</h2>
+            <h3>Es pot visitar el poble per lliure?</h3>
+            <p>Sí. Pots passejar pel nucli antic i veure l'exterior del castell, l'església de Sant Miquel, la font de Sant Pitot i la Font Vella al teu ritme. Si prefereixes un recorregut amb més context, pots triar el Free Tour de Racons de Os.</p>
+
+            <h3>Què es pot fer a Os de Balaguer amb nens?</h3>
+            <p>Un passeig pel nucli antic permet descobrir el castell per fora, l'església i les fonts sense necessitat de fer una excursió llarga. Adapta el ritme a la família i porta calçat còmode per als carrers amb pendent.</p>
+
+            <h3>On es pot menjar o dormir a la zona?</h3>
+            <p>Tant l'Alberg d'Os de Balaguer com el Monestir de les Avellanes ofereixen serveis de restauració i allotjament. Consulta'n la disponibilitat abans d'anar-hi.</p>
+
+            <h3>Es poden veure el poble, el monestir i Canelles en un mateix dia?</h3>
+            <p>Sí, pots combinar-los en un dia complet. Comprova els horaris del monestir, tria amb temps les parades a Canelles i compta els desplaçaments entre llocs.</p>
+
+            <div class="cta-box">
+                <h2>I tu, vols descobrir el territori amb nosaltres?</h2>
+                <p>Reserva el teu Free Tour i coneix els racons d'Os de Balaguer.</p>
+                <a href="mailto:raconsdeos@gmail.com?subject=Reserva%20Free%20Tour%20Racons%20de%20Os&body=Hola,%20m'agradaria%20reservar%20plaça%20per%20al%20Free%20Tour."
+                   class="btn-primary">✉️ Reservar Plaça</a>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Racons de Os — Tots els drets reservats.</p>
+    </footer>
+
+</body>
+</html>

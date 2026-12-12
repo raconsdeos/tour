@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog de Racons de Os | Història, Natura i Guies d'Os de Balaguer</title>
+    <meta name="description" content="Llegeix els nostres articles sobre rutes, patrimoni, tradicions i què fer a Os de Balaguer i la Noguera.">
+    
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #2c4a3e;
+            --accent-color: #d2694e;
+            --accent-hover: #b85438;
+            --bg-light: #f8f6f2;
+            --text-color: #2b2b2b;
+            --white: #ffffff;
+            --font-main: 'Quicksand', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: var(--font-main); line-height: 1.6; color: var(--text-color); background-color: var(--bg-light); }
+
+        header { background-color: var(--white); box-shadow: 0 4px 12px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100; }
+        .nav-container { max-width: 1150px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; }
+        .logo-link { text-decoration: none; display: flex; align-items: center; }
+        .logo-img { height: 42px; width: auto; object-fit: contain; display: block; }
+
+        .nav-right { display: flex; align-items: center; gap: 2rem; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-color); font-weight: 600; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--accent-color); }
+
+        .btn-nav {
+            font-family: var(--font-main);
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            padding: 0.5rem 1.1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        .btn-nav:hover { background-color: var(--accent-color); color: var(--white); }
+
+        .blog-header {
+            text-align: center;
+            padding: 5rem 1.5rem 3rem 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .blog-header h1 { font-size: 2.5rem; color: var(--primary-color); margin-bottom: 1rem; font-weight: 700; }
+        .blog-header p { font-size: 1.15rem; font-weight: 500; opacity: 0.9; }
+
+        section { padding: 2rem 1.5rem 5rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+        .details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        
+        .card {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card-body { padding: 1.8rem; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+        .card-tag { font-size: 0.85rem; color: var(--accent-color); font-weight: 700; text-transform: uppercase; margin-bottom: 0.5rem; display: block; }
+        .card h3 { color: var(--primary-color); margin-bottom: 0.75rem; font-size: 1.35rem; font-weight: 700; }
+        .card p { font-size: 0.95rem; font-weight: 500; margin-bottom: 1.5rem; opacity: 0.85; }
+        .read-more { color: var(--accent-color); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; transition: gap 0.2s; }
+        .read-more:hover { gap: 0.6rem; }
+
+        footer { background-color: #25332c; color: var(--white); text-align: center; padding: 2rem 1.5rem; margin-top: 4rem; }
+        footer p { font-size: 0.85rem; opacity: 0.8; font-weight: 500; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-container { padding: 0.8rem 1rem; }
+            .btn-nav { padding: 0.4rem 0.8rem; font-size: 0.85rem; }
+            .blog-header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="nav-container">
+            <a href="../index.html" class="logo-link">
+                <img src="../img/logo_text.png" alt="Racons de Os" class="logo-img">
+            </a>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="../index.html#visita">La Ruta</a></li>
+                    <li><a href="../index.html#info">Informació</a></li>
+                    <li><a href="../index.html#opinions">Opinions</a></li>
+                    <li><a href="index.html">Blog</a></li>
+                </ul>
+                <a href="mailto:raconsdeos@gmail.com?subject=Reserva%20Free%20Tour%20Racons%20de%20Os&body=Hola,%20m'agradaria%20reservar%20plaça%20per%20al%20Free%20Tour." 
+                   class="btn-nav">✉️ Reservar Plaça</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- TÍTOL DEL BLOG -->
+    <div class="blog-header">
+        <h1>El Racó del Viatger</h1>
+        <p>Articles, històries, guies i consells per descobrir a fons Os de Balaguer i l'entorn de la Noguera.</p>
+    </div>
+
+    <!-- LLISTAT D'ARTICLES -->
+    <section>
+        <div class="details-grid">
+            
+            <!-- Article 1 -->
+            <article class="card">
+                <div class="card-body">
+                    <div>
+                        <span class="card-tag">Patrimoni i Història</span>
+                        <h3>Os de Balaguer: què veure al poble i al seu entorn</h3>
+                        <p>Descobreix els punts imprescindibles que no et pots perdre de la nostra vila, des del castell medieval fins als racons més amagats de la vall.</p>
+                    </div>
+                    <a href="que-veure-a-os-de-balaguer.html" class="read-more">Llegir article sencer →</a>
+                </div>
+            </article>
+
+            <!-- Article 2 -->
+            <article class="card">
+                <div class="card-body">
+                    <div>
+                        <span class="card-tag">Tradicions</span>
+                        <h3>El secret de les campanes d'Os de Balaguer</h3>
+                        <p>Endinsa't en la tradició terrissera i campanera única que ha posat el nostre municipi al mapa cultural de Catalunya.</p>
+                    </div>
+                    <a href="campanes-d-os-de-balaguer.html" class="read-more">Llegir article sencer →</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Racons de Os — Tots els drets reservats.</p>
+    </footer>
+
+</body>
+</html>
