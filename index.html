@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Racons de Os | Free Tour a Os de Balaguer</title>
-    <meta name="description" content="Descobreix la història, el patrimoni i la natura d'Os de Balaguer amb el nostre Free Tour. Reserva la teva plaça gratuïta!">
+    <title>Racons de Os | El teu racó </title>
+    <meta name="description" content="Racons d'Os de Balaguer és una manera diferent de descobrir el territori. Recorre els seus paisatges, cultura, història i tradicions amb nosaltres.">
     
     <!-- IMPORTAR GOOGLE FONTS (Quicksand per a tota la web) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,12 +52,14 @@
             justify-content: space-between;
             align-items: center;
             padding: 1rem 2rem;
+            position: relative;
         }
 
         .logo-link {
             text-decoration: none;
             display: flex;
             align-items: center;
+            flex-shrink: 0;
         }
 
         .logo-img {
@@ -96,7 +98,9 @@
         /* BOTÓ PRINCIPAL DEL MENÚ */
         .btn-nav {
             font-family: var(--font-main);
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
             background-color: transparent;
             color: var(--accent-color);
             border: 2px solid var(--accent-color);
@@ -105,11 +109,35 @@
             text-decoration: none;
             font-weight: 700;
             transition: all 0.3s;
+            white-space: nowrap;
         }
 
         .btn-nav:hover {
             background-color: var(--accent-color);
             color: var(--white);
+        }
+
+        .btn-nav-short {
+            display: none;
+        }
+
+        /* BOTÓ HAMBURGUESA (OCULT EN ESCRIPTORI) */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-size: 1.65rem;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0.3rem 0.4rem;
+            border-radius: 6px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .menu-toggle:hover {
+            background-color: var(--bg-light);
+            color: var(--accent-color);
         }
 
         /* BOTONS GRANS DE RESERVA */
@@ -383,11 +411,65 @@
 
         @media (max-width: 768px) {
             .hero h1 { font-size: 2rem; }
-            .nav-links { display: none; } /* Amaga els enllaços de text al mòbil però deixa el botó visible */
             .review-btn.prev { left: 0px; }
             .review-btn.next { right: 0px; }
-            .nav-container { padding: 0.8rem 1rem; }
-            .btn-nav { padding: 0.4rem 0.8rem; font-size: 0.85rem; }
+
+            /* Capçalera mòbil neta i sense sobrecàrrega */
+            .nav-container {
+                padding: 0.75rem 1rem;
+            }
+            .logo-img {
+                height: 34px;
+            }
+            .nav-right {
+                gap: 0.6rem;
+            }
+            .btn-nav {
+                padding: 0.4rem 0.75rem;
+                font-size: 0.85rem;
+            }
+            .btn-nav-full {
+                display: none;
+            }
+            .btn-nav-short {
+                display: inline;
+            }
+            .menu-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            /* Menú desplegable mòbil */
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+                border-top: 1px solid #ece9e2;
+                padding: 0.4rem 0;
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .nav-links li {
+                width: 100%;
+            }
+            .nav-links a {
+                display: block;
+                padding: 0.85rem 1.5rem;
+                border-bottom: 1px solid #f4f1ea;
+                font-size: 1rem;
+            }
+            .nav-links li:last-child a {
+                border-bottom: none;
+            }
         }
     </style>
 </head>
@@ -400,14 +482,18 @@
                 <img src="img/logo_text.png" alt="Racons de Os" class="logo-img">
             </a>
             <div class="nav-right">
-                <ul class="nav-links">
-                    <li><a href="#visita">La Ruta</a></li>
-    		    <li><a href="#info">Informació</a></li>
-                    <li><a href="#opinions">Opinions</a></li>
-                    <li><a href="blog/index.html">Blog</a></li> <!-- Enllaç a la pàgina del blog -->
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#visita" onclick="closeMobileMenu()">La Ruta</a></li>
+                    <li><a href="#info" onclick="closeMobileMenu()">Informació</a></li>
+                    <li><a href="#opinions" onclick="closeMobileMenu()">Opinions</a></li>
+                    <li><a href="blog/index.html" onclick="closeMobileMenu()">Blog</a></li>
                 </ul>
                 <a href="mailto:raconsdeos@gmail.com?subject=Reserva%20Free%20Tour%20Racons%20de%20Os&body=Hola,%20m'agradaria%20reservar%20plaça%20per%20al%20Free%20Tour." 
-                   class="btn-nav">✉️ Reservar Plaça</a>
+                   class="btn-nav">
+                    <span class="btn-nav-full">✉️ Reservar Plaça</span>
+                    <span class="btn-nav-short">✉️ Reservar</span>
+                </a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Obrir menú" aria-expanded="false" onclick="toggleMobileMenu()">☰</button>
             </div>
         </div>
     </header>
@@ -535,7 +621,7 @@
         <p>&copy; 2026 Racons de Os</p>
     </footer>
 
-    <!-- SCRIPT DE DESPLAÇAMENT DEL CARRUSEL -->
+    <!-- SCRIPTS DE CARRUSEL I MENÚ MÒBIL -->
     <script>
         function moveCarousel(id, direction) {
             const container = document.getElementById(id);
@@ -544,6 +630,22 @@
                 left: scrollAmount * direction,
                 behavior: 'smooth'
             });
+        }
+
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const toggleBtn = document.getElementById('menuToggle');
+            const isOpen = navLinks.classList.toggle('open');
+            toggleBtn.textContent = isOpen ? '✕' : '☰';
+            toggleBtn.setAttribute('aria-expanded', isOpen);
+        }
+
+        function closeMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const toggleBtn = document.getElementById('menuToggle');
+            navLinks.classList.remove('open');
+            toggleBtn.textContent = '☰';
+            toggleBtn.setAttribute('aria-expanded', 'false');
         }
     </script>
 </body>
