@@ -44,8 +44,9 @@
             justify-content: space-between;
             align-items: center;
             padding: 1rem 2rem;
+            position: relative;
         }
-        .logo-link { text-decoration: none; display: flex; align-items: center; }
+        .logo-link { text-decoration: none; display: flex; align-items: center; flex-shrink: 0; }
         .logo-img { height: 42px; width: auto; object-fit: contain; display: block; }
 
         .nav-right {
@@ -93,8 +94,30 @@
             text-decoration: none;
             font-weight: 700;
             transition: all 0.3s;
+            white-space: nowrap;
         }
         .btn-nav:hover { background-color: var(--accent-color); color: var(--white); }
+
+        .btn-nav-short {
+            display: none;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-size: 1.65rem;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0.3rem 0.4rem;
+            border-radius: 6px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .menu-toggle:hover {
+            background-color: var(--bg-light);
+            color: var(--accent-color);
+        }
 
         .btn-primary {
             font-family: var(--font-main);
@@ -269,9 +292,42 @@
         footer p { font-size: 0.85rem; opacity: 0.85; margin-bottom: 0; }
 
         @media (max-width: 768px) {
-            .nav-links { display: none; }
-            .nav-container { padding: 0.8rem 1rem; }
-            .btn-nav { padding: 0.45rem 0.8rem; font-size: 0.85rem; }
+            .nav-container { padding: 0.75rem 1rem; }
+            .logo-img { height: 34px; }
+            .nav-right { gap: 0.6rem; }
+            .btn-nav { padding: 0.45rem 0.75rem; font-size: 0.85rem; }
+            .btn-nav-full { display: none; }
+            .btn-nav-short { display: inline; }
+            .menu-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+                border-top: 1px solid #ece9e2;
+                padding: 0.4rem 0;
+            }
+            .nav-links.open { display: flex; }
+            .nav-links li { width: 100%; }
+            .nav-links a {
+                display: block;
+                padding: 0.85rem 1.5rem;
+                border-bottom: 1px solid #f4f1ea;
+                font-size: 1rem;
+            }
+            .nav-links li:last-child a { border-bottom: none; }
+
             .article-card { padding: 1.5rem; }
             h1 { font-size: 1.75rem; }
             .carousel-slide img { height: 200px; }
@@ -289,14 +345,18 @@
                 <img src="../img/logo_text.png" alt="Racons de Os" class="logo-img">
             </a>
             <div class="nav-right">
-                <ul class="nav-links">
-                    <li><a href="../index.html#visita">La Ruta</a></li>
-                    <li><a href="../index.html#info">Informació</a></li>
-                    <li><a href="../index.html#opinions">Opinions</a></li>
-                    <li><a href="index.html">Blog</a></li>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="../index.html#visita" onclick="closeMobileMenu()">La Ruta</a></li>
+                    <li><a href="../index.html#info" onclick="closeMobileMenu()">Informació</a></li>
+                    <li><a href="../index.html#opinions" onclick="closeMobileMenu()">Opinions</a></li>
+                    <li><a href="index.html" onclick="closeMobileMenu()">Blog</a></li>
                 </ul>
                 <a href="mailto:raconsdeos@gmail.com?subject=Reserva%20Free%20Tour%20Racons%20de%20Os&body=Hola,%20m'agradaria%20reservar%20plaça%20per%20al%20Free%20Tour."
-                   class="btn-nav">✉️ Reservar Plaça</a>
+                   class="btn-nav">
+                    <span class="btn-nav-full">✉️ Reservar Plaça</span>
+                    <span class="btn-nav-short">✉️ Reservar</span>
+                </a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Obrir menú" aria-expanded="false" onclick="toggleMobileMenu()">☰</button>
             </div>
         </div>
     </header>
@@ -437,8 +497,7 @@
 
             <h3>Aigua i paisatges de més abast</h3>
             <p>L'embassament de Canelles, al riu Noguera Ribagorçana, destaca pels paisatges i la gran presa. Més enllà, el pantà de Santa Anna, Sant Llorenç de Montgai i Camarasa ofereixen opcions de senderisme, activitats aquàtiques i observació d'aus. L'Aiguabarreig Segre-Noguera Pallaresa és un espai protegit on conflueixen tots dos rius.</p>
-            <img src="../img/foto13.jpg" alt="Paisatge i presa de l'embassament de Canelles al riu Noguera Ribagorçana" class="article-img">
-
+            <img src="../img/panta_canelles.jpg" alt="Paisatge i presa de l'embassament de Canelles al riu Noguera Ribagorçana" class="article-img">
 
             <h2>Com arribar a Os de Balaguer i quant de temps necessites?</h2>
             <p>La manera més pràctica d'arribar-hi és en cotxe. Pots dedicar-hi des d'unes 3 hores fins a un cap de setmana, segons les parades que vulguis incloure. Os de Balaguer és a la Noguera, a la demarcació de Lleida.</p>
@@ -515,5 +574,22 @@
         <p>&copy; 2026 Racons de Os — Tots els drets reservats.</p>
     </footer>
 
+    <script>
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const toggleBtn = document.getElementById('menuToggle');
+            const isOpen = navLinks.classList.toggle('open');
+            toggleBtn.textContent = isOpen ? '✕' : '☰';
+            toggleBtn.setAttribute('aria-expanded', isOpen);
+        }
+
+        function closeMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const toggleBtn = document.getElementById('menuToggle');
+            navLinks.classList.remove('open');
+            toggleBtn.textContent = '☰';
+            toggleBtn.setAttribute('aria-expanded', 'false');
+        }
+    </script>
 </body>
 </html>
